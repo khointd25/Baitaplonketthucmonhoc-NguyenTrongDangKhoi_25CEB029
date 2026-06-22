@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox stylesheets="@../css/style.css" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.UserController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Danh sách tài khoản người dùng -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <TableView fx:id="tblUsers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                <TableColumn fx:id="colUsername" text="Tên đăng nhập" prefWidth="110"/>
+                <TableColumn fx:id="colFullName" text="Họ và tên" prefWidth="130"/>
+                <TableColumn fx:id="colPhone" text="Số điện thoại" prefWidth="100"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+                <TableColumn fx:id="colRole" text="Vai trò" prefWidth="80"/>
+                <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <!-- Form quản trị tài khoản -->
+    <VBox spacing="15" prefWidth="300" minWidth="300">
+        <VBox spacing="12" styleClass="card">
+            <Label fx:id="lblFormTitle" text="Thêm Tài Khoản Mới" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #ff8200;"/>
+            <Separator/>
+            
+            <VBox spacing="5">
+                <Label text="Tên tài khoản" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtUsername" promptText="Nhập tên đăng nhập..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Họ và tên" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtFullName" promptText="Ví dụ: Nguyễn Văn A..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Số điện thoại (Mã hóa trong DB)" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtPhone" promptText="Ví dụ: 0987..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Email (Mã hóa trong DB)" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtEmail" promptText="Ví dụ: a@domain.com..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Vai trò" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbRole" prefWidth="280"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Trạng thái" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbStatus" prefWidth="280"/>
+            </VBox>
+            
+            <Separator style="-fx-padding: 5 0;"/>
+            
+            <VBox spacing="8" alignment="CENTER">
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnSave" text="Lưu" styleClass="btn, btn-primary" prefWidth="80" onAction="#handleSave"/>
+                    <Button fx:id="btnDelete" text="Xóa" styleClass="btn, btn-danger" prefWidth="80" onAction="#handleDelete"/>
+                    <Button text="Làm mới" styleClass="btn, btn-secondary" prefWidth="80" onAction="#handleClearForm"/>
+                </HBox>
+                <Button fx:id="btnResetPassword" text="🔑 Khôi phục mật khẩu mặc định (123456)" styleClass="btn, btn-warning" prefWidth="260" onAction="#handleResetPassword"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</HBox>

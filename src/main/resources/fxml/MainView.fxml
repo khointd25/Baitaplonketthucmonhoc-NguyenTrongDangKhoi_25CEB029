@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane stylesheets="@../css/style.css" prefWidth="1050" prefHeight="650" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.MainController">
+    <!-- Left Sidebar -->
+    <left>
+        <VBox spacing="10" styleClass="sidebar" prefWidth="210">
+            <padding>
+                <Insets top="20" right="15" bottom="20" left="15"/>
+            </padding>
+            
+            <VBox alignment="CENTER" spacing="2">
+                <Label text="FINANCE TRACKER" styleClass="brand-title"/>
+                <Label text="Hệ thống Quản lý Thu Chi" styleClass="brand-subtitle"/>
+            </VBox>
+            
+            <!-- Thông tin người dùng đang đăng nhập -->
+            <VBox fx:id="profileBox" styleClass="user-profile-box" spacing="3">
+                <Label fx:id="lblFullName" text="Nguyễn Văn A" styleClass="user-profile-name"/>
+                <Label fx:id="lblRole" text="USER thường" styleClass="user-profile-role"/>
+            </VBox>
+            
+            <Separator style="-fx-padding: 5 0 5 0;"/>
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+                <VBox spacing="5" style="-fx-background-color: transparent;">
+                    <Button fx:id="btnDashboard" text="📊 Tổng Quan" styleClass="nav-button, nav-button-active" onAction="#handleShowDashboard"/>
+                    <Button fx:id="btnTransactions" text="💸 Giao Dịch" styleClass="nav-button" onAction="#handleShowTransactions"/>
+                    <Button fx:id="btnCategories" text="🗂️ Danh Mục" styleClass="nav-button" onAction="#handleShowCategories"/>
+                    <Button fx:id="btnBudgets" text="⚠️ Hạn Mức Chi" styleClass="nav-button" onAction="#handleShowBudgets"/>
+                    
+                    <!-- Các nút dành riêng cho ADMIN -->
+                    <VBox fx:id="adminMenuBox" spacing="5" managed="false" visible="false">
+                        <Separator style="-fx-padding: 5 0 5 0;"/>
+                        <Label text="QUẢN TRỊ" style="-fx-font-size: 10px; -fx-text-fill: #90a4ae; -fx-font-weight: bold; -fx-padding: 5 0 5 5;"/>
+                        <Button fx:id="btnUsers" text="👥 Tài Khoản" styleClass="nav-button" onAction="#handleShowUsers"/>
+                        <Button fx:id="btnLogs" text="📋 Nhật Ký" styleClass="nav-button" onAction="#handleShowLogs"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <Separator style="-fx-padding: 5 0 5 0;"/>
+            
+            <Button text="🚪 Đăng Xuất" styleClass="logout-button" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    
+    <!-- Center Dynamic Panel -->
+    <center>
+        <VBox VBox.vgrow="ALWAYS" styleClass="content-area">
+            <!-- View Header -->
+            <HBox styleClass="view-header" alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="lblViewTitle" text="Tổng Quan Thống Kê" styleClass="view-title"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Máy chủ: Kết nối hoạt động" style="-fx-text-fill: #2ecc71; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <!-- Vùng hiển thị View động -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
+                <!-- Nội dung các màn hình con được chèn tại đây -->
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

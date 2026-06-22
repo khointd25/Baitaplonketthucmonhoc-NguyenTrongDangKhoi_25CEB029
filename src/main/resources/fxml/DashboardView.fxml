@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane fitToWidth="true" stylesheets="@../css/style.css" style="-fx-background-color: transparent; -fx-background-insets: 0;" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.DashboardController">
+    <VBox spacing="20">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        
+        <!-- Các Card Thống Kê Nhanh -->
+        <GridPane hgap="20" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33" />
+                <ColumnConstraints percentWidth="33.33" />
+                <ColumnConstraints percentWidth="33.33" />
+            </columnConstraints>
+            
+            <VBox styleClass="card" GridPane.columnIndex="0">
+                <Label text="TỔNG SỐ DƯ TÍCH LŨY" styleClass="card-title"/>
+                <Label fx:id="lblTotalBalance" text="0đ" styleClass="card-value, text-blue"/>
+            </VBox>
+            
+            <VBox styleClass="card" GridPane.columnIndex="1">
+                <Label text="TỔNG THU THÁNG NÀY" styleClass="card-title"/>
+                <Label fx:id="lblMonthIncome" text="+0đ" styleClass="card-value, text-green"/>
+            </VBox>
+            
+            <VBox styleClass="card" GridPane.columnIndex="2">
+                <Label text="TỔNG CHI THÁNG NÀY" styleClass="card-title"/>
+                <Label fx:id="lblMonthExpense" text="-0đ" styleClass="card-value, text-red"/>
+            </VBox>
+        </GridPane>
+        
+        <!-- Các Biểu Đồ Thống Kê -->
+        <HBox spacing="20" VBox.vgrow="ALWAYS" alignment="CENTER">
+            <!-- Biểu đồ Tròn: Phân bổ chi tiêu -->
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" alignment="CENTER" prefHeight="380">
+                <Label text="Tỉ Lệ Chi Tiêu Theo Danh Mục" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-padding: 0 0 10 0;"/>
+                <PieChart fx:id="expensePieChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM" labelsVisible="true"/>
+            </VBox>
+            
+            <!-- Biểu đồ Cột: Thu vs Chi theo tháng -->
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" alignment="CENTER" prefHeight="380">
+                <Label text="So Sánh Thu Nhập &amp; Chi Tiêu Theo Tháng" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-padding: 0 0 10 0;"/>
+                <BarChart fx:id="compareBarChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM">
+                    <xAxis>
+                        <CategoryAxis label="Tháng" side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Số tiền (đ)" side="LEFT" />
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

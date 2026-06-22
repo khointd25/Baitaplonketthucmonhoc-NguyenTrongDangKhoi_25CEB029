@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox stylesheets="@../css/style.css" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.TransactionController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Left panel: Bảng và bộ lọc -->
+    <VBox spacing="15" HBox.hgrow="ALWAYS">
+        <!-- Bộ lọc tìm kiếm -->
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 10;">
+            <TextField fx:id="txtSearch" promptText="Tìm theo ghi chú..." prefWidth="180"/>
+            
+            <ComboBox fx:id="cbFilterType" prefWidth="110"/>
+            
+            <DatePicker fx:id="dpStart" promptText="Từ ngày" prefWidth="120"/>
+            <DatePicker fx:id="dpEnd" promptText="Đến ngày" prefWidth="120"/>
+            
+            <Button text="🔍 Lọc" styleClass="btn, btn-primary" onAction="#handleFilter"/>
+            <Button text="🔄 Reset" styleClass="btn, btn-secondary" onAction="#handleResetFilter"/>
+        </HBox>
+        
+        <!-- Bảng hiển thị danh sách giao dịch -->
+        <TableView fx:id="tblTransactions" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colDate" text="Ngày" prefWidth="100"/>
+                <TableColumn fx:id="colType" text="Loại" prefWidth="80"/>
+                <TableColumn fx:id="colCategory" text="Danh mục" prefWidth="120"/>
+                <TableColumn fx:id="colAmount" text="Số tiền" prefWidth="130"/>
+                <TableColumn fx:id="colNote" text="Ghi chú" prefWidth="180"/>
+            </columns>
+        </TableView>
+        
+        <!-- Phân trang và Tổng số -->
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Label fx:id="lblTotalRows" text="Tổng số: 0 dòng" style="-fx-font-weight: bold; -fx-text-fill: #546e7a;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="5" alignment="CENTER">
+                <Button fx:id="btnPrevPage" text="◀" styleClass="btn, btn-secondary" style="-fx-padding: 5 10;" onAction="#handlePrevPage"/>
+                <Label fx:id="lblPageInfo" text="Trang 1 / 1" styleClass="page-num-label"/>
+                <Button fx:id="btnNextPage" text="▶" styleClass="btn, btn-secondary" style="-fx-padding: 5 10;" onAction="#handleNextPage"/>
+            </HBox>
+        </HBox>
+    </VBox>
+    
+    <!-- Right panel: Form nhập liệu và Import/Export -->
+    <VBox spacing="15" prefWidth="300" minWidth="300">
+        <!-- Form CRUD -->
+        <VBox spacing="10" styleClass="card">
+            <Label fx:id="lblFormTitle" text="Thêm Giao Dịch Mới" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #ff8200;"/>
+            <Separator/>
+            
+            <VBox spacing="5">
+                <Label text="Ngày giao dịch" style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="dpDate" prefWidth="280"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Loại giao dịch" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbType" prefWidth="280" onAction="#handleTypeChanged"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Danh mục" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbCategory" prefWidth="280"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Số tiền (đ)" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtAmount" promptText="Nhập số tiền..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Ghi chú" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtNote" promptText="Nhập ghi chú..."/>
+            </VBox>
+            
+            <Separator style="-fx-padding: 5 0;"/>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="btnSave" text="Lưu" styleClass="btn, btn-primary" prefWidth="80" onAction="#handleSave"/>
+                <Button fx:id="btnDelete" text="Xóa" styleClass="btn, btn-danger" prefWidth="80" onAction="#handleDelete"/>
+                <Button text="Làm mới" styleClass="btn, btn-secondary" prefWidth="80" onAction="#handleClearForm"/>
+            </HBox>
+        </VBox>
+        
+        <!-- Nhập/Xuất File -->
+        <VBox spacing="10" styleClass="card">
+            <Label text="Nhập / Xuất Dữ Liệu" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #ff8200;"/>
+            <Separator/>
+            
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="50" />
+                </columnConstraints>
+                
+                <Button text="📤 Xuất CSV" styleClass="btn, btn-secondary" prefWidth="130" GridPane.columnIndex="0" GridPane.rowIndex="0" onAction="#handleExportCSV"/>
+                <Button text="📤 Xuất XML" styleClass="btn, btn-secondary" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="0" onAction="#handleExportXML"/>
+                
+                <Button text="📥 Nhập CSV" styleClass="btn, btn-secondary" prefWidth="130" GridPane.columnIndex="0" GridPane.rowIndex="1" onAction="#handleImportCSV"/>
+                <Button text="📥 Nhập XML" styleClass="btn, btn-secondary" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="1" onAction="#handleImportXML"/>
+            </GridPane>
+        </VBox>
+    </VBox>
+</HBox>

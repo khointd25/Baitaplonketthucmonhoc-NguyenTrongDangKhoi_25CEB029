@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox stylesheets="@../css/style.css" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.BudgetController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Bảng danh sách ngân sách -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <TableView fx:id="tblBudgets" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colCategory" text="Danh mục chi" prefWidth="180"/>
+                <TableColumn fx:id="colAmount" text="Hạn mức tối đa" prefWidth="160"/>
+                <TableColumn fx:id="colMonthYear" text="Tháng/Năm" prefWidth="120"/>
+            </columns>
+        </TableView>
+        <Label text="* Cảnh báo: Ứng dụng sẽ cảnh báo màu đỏ nếu chi tiêu trong tháng vượt quá hạn mức này." style="-fx-text-fill: #e74c3c; -fx-font-size: 11px;"/>
+    </VBox>
+    
+    <!-- Form chỉnh sửa/đặt ngân sách -->
+    <VBox spacing="15" prefWidth="300" minWidth="300">
+        <VBox spacing="12" styleClass="card">
+            <Label fx:id="lblFormTitle" text="Đặt Hạn Mức Chi Tiêu" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #ff8200;"/>
+            <Separator/>
+            
+            <VBox spacing="5">
+                <Label text="Danh mục chi" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbCategory" prefWidth="280" promptText="Chọn danh mục chi..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Hạn mức tối đa (đ)" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtAmount" promptText="Ví dụ: 2000000..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Tháng / Năm (MM/YYYY)" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtMonthYear" promptText="Ví dụ: 06/2026"/>
+            </VBox>
+            
+            <Separator style="-fx-padding: 5 0;"/>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="btnSave" text="Lưu" styleClass="btn, btn-primary" prefWidth="80" onAction="#handleSave"/>
+                <Button fx:id="btnDelete" text="Xóa" styleClass="btn, btn-danger" prefWidth="80" onAction="#handleDelete"/>
+                <Button text="Làm mới" styleClass="btn, btn-secondary" prefWidth="80" onAction="#handleClearForm"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

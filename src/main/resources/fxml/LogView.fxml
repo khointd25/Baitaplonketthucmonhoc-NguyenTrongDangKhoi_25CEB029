@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox stylesheets="@../css/style.css" spacing="15" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.LogController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Thanh công cụ -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 10;">
+        <Label text="Lọc hoạt động: " style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtFilterText" promptText="Tìm theo hành động/user..." prefWidth="250" onKeyReleased="#handleFilterKeyReleased"/>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="🔄 Làm mới" styleClass="btn, btn-primary" onAction="#handleRefresh"/>
+        <Button text="🗑️ Xóa Nhật Ký" styleClass="btn, btn-danger" onAction="#handleClearLogs"/>
+    </HBox>
+    
+    <!-- Bảng nhật ký -->
+    <TableView fx:id="tblLogs" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTimestamp" text="Thời gian" prefWidth="150"/>
+            <TableColumn fx:id="colUsername" text="Người thực hiện" prefWidth="120"/>
+            <TableColumn fx:id="colAction" text="Hành động" prefWidth="150"/>
+            <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="100"/>
+            <TableColumn fx:id="colDetails" text="Chi tiết" prefWidth="350"/>
+        </columns>
+    </TableView>
+</VBox>

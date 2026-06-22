@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox stylesheets="@../css/style.css" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.CategoryController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Bảng danh sách danh mục -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <TableView fx:id="tblCategories" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+                <TableColumn fx:id="colName" text="Tên danh mục" prefWidth="250"/>
+                <TableColumn fx:id="colType" text="Loại danh mục" prefWidth="180"/>
+            </columns>
+        </TableView>
+        <Label text="* Lưu ý: Khi xóa danh mục, tất cả giao dịch thuộc danh mục đó cũng sẽ bị xóa." style="-fx-text-fill: #e74c3c; -fx-font-size: 11px;"/>
+    </VBox>
+    
+    <!-- Form chỉnh sửa/thêm mới -->
+    <VBox spacing="15" prefWidth="300" minWidth="300">
+        <VBox spacing="12" styleClass="card">
+            <Label fx:id="lblFormTitle" text="Thêm Danh Mục Mới" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #ff8200;"/>
+            <Separator/>
+            
+            <VBox spacing="5">
+                <Label text="Tên danh mục" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtName" promptText="Ví dụ: Ăn uống, Lương..."/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Loại danh mục" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbType" prefWidth="280"/>
+            </VBox>
+            
+            <Separator style="-fx-padding: 5 0;"/>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="btnSave" text="Lưu" styleClass="btn, btn-primary" prefWidth="80" onAction="#handleSave"/>
+                <Button fx:id="btnDelete" text="Xóa" styleClass="btn, btn-danger" prefWidth="80" onAction="#handleDelete"/>
+                <Button text="Làm mới" styleClass="btn, btn-secondary" prefWidth="80" onAction="#handleClearForm"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

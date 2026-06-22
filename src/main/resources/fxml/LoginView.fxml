@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane stylesheets="@../css/style.css" styleClass="login-bg" prefWidth="600" prefHeight="450" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.baitaplonjava.client.controller.LoginController">
+    <VBox alignment="CENTER" spacing="15" maxWidth="380" styleClass="login-card">
+        <Label text="FINANCE TRACKER" styleClass="brand-title" style="-fx-font-size: 24px; -fx-padding: 0;"/>
+        <Label text="Quản Lý Thu Chi Cá Nhân Client/Server" styleClass="brand-subtitle" style="-fx-padding: 0 0 10 0;"/>
+        
+        <VBox spacing="5" alignment="CENTER_LEFT" fillWidth="true">
+            <Label text="Tên đăng nhập" style="-fx-font-weight: bold; -fx-text-fill: #455a64;"/>
+            <TextField fx:id="txtUsername" promptText="Nhập tên đăng nhập..."/>
+        </VBox>
+        
+        <VBox spacing="5" alignment="CENTER_LEFT" fillWidth="true">
+            <Label text="Mật khẩu" style="-fx-font-weight: bold; -fx-text-fill: #455a64;"/>
+            <PasswordField fx:id="txtPassword" promptText="Nhập mật khẩu..."/>
+        </VBox>
+        
+        <Label fx:id="lblError" text="" styleClass="text-red" wrapText="true" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+        
+        <Button fx:id="btnLogin" text="Đăng Nhập" styleClass="btn, btn-primary" prefWidth="380" onAction="#handleLogin"/>
+        
+
+    </VBox>
+</StackPane>

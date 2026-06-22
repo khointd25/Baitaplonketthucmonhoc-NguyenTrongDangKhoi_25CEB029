@@ -1,0 +1,288 @@
+/*
+   Hệ thống thiết kế giao diện Flat Modern Orange
+   Màu chủ đạo: Cam (#ff8200), Đen Xám (#2c3e50), Trắng Xám (#f4f6f9)
+*/
+
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 0);
+    -fx-border-color: transparent #eef2f5 transparent transparent;
+    -fx-border-width: 1px;
+}
+
+.brand-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ff8200;
+    -fx-padding: 0 0 10 0;
+}
+
+.brand-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #95a5a6;
+    -fx-padding: 0 0 20 0;
+}
+
+.user-profile-box {
+    -fx-background-color: #fff3e0;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+}
+
+.user-profile-name {
+    -fx-font-weight: bold;
+    -fx-text-fill: #e65100;
+}
+
+.user-profile-role {
+    -fx-font-size: 10px;
+    -fx-text-fill: #ff8f00;
+}
+
+/* Menu Button Styling */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #607d8b;
+    -fx-font-size: 13px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-pref-width: 180px;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #fff3e0;
+    -fx-text-fill: #ff8200;
+}
+
+.nav-button-active {
+    -fx-background-color: #ff8200;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.nav-button-active:hover {
+    -fx-background-color: #e67300;
+    -fx-text-fill: #ffffff;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e74c3c;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-pref-width: 180px;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #fde8e7;
+}
+
+/* Content Panel Styling */
+.content-area {
+    -fx-background-color: #f8f9fa;
+}
+
+.view-header {
+    -fx-background-color: #ffffff;
+    -fx-padding: 15px 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 0, 5, 0, 2);
+}
+
+.view-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Dashboard Cards */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-padding: 15px 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-border-color: #eef2f5;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.card-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #78909c;
+    -fx-font-weight: bold;
+}
+
+.card-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 0 0 0;
+}
+
+.text-blue { -fx-text-fill: #ff8200; } /* Accent Orange for Balance */
+.text-green { -fx-text-fill: #2ecc71; }
+.text-red { -fx-text-fill: #e74c3c; }
+
+/* Table View Styling */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: #eef2f5;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f1f3f5;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 35px;
+    -fx-text-fill: #546e7a;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f1f3f5 transparent;
+    -fx-cell-size: 35px;
+}
+
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #fff3e0;
+    -fx-text-fill: #ff8200;
+}
+
+.table-view .table-row-cell:filled:selected .text {
+    -fx-fill: #ff8200;
+}
+
+/* Modern Input Controls */
+.text-field, .password-field, .date-picker, .combo-box {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 12px;
+}
+
+.text-field:focused, .password-field:focused, .date-picker:focused, .combo-box:focused {
+    -fx-border-color: #ff8200;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 130, 0, 0.15), 3, 0, 0, 0);
+}
+
+.combo-box .list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6px;
+}
+
+/* Styled Buttons */
+.btn {
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #ff8200;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #e67300;
+}
+
+.btn-secondary {
+    -fx-background-color: #eceff1;
+    -fx-text-fill: #455a64;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #cfd8dc;
+}
+
+.btn-success {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-success:hover {
+    -fx-background-color: #27ae60;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+.btn-warning {
+    -fx-background-color: #f1c40f;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #d4ac0d;
+}
+
+/* Login Panel */
+.login-bg {
+    -fx-background-color: linear-gradient(to bottom right, #ff8200, #ffab40);
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-padding: 30px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 5);
+}
+
+/* Pagination panel */
+.pagination-container {
+    -fx-alignment: CENTER;
+    -fx-spacing: 5px;
+}
+
+.page-num-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474f;
+    -fx-padding: 5px 10px;
+}
+
+/* Charts Styling */
+.chart-pie-label {
+    -fx-fill: #37474f;
+    -fx-font-size: 11px;
+}
+
+.default-color0.chart-pie { -fx-pie-color: #ff8200; }
+.default-color1.chart-pie { -fx-pie-color: #2ecc71; }
+.default-color2.chart-pie { -fx-pie-color: #3498db; }
+.default-color3.chart-pie { -fx-pie-color: #9b59b6; }
+.default-color4.chart-pie { -fx-pie-color: #f1c40f; }
+.default-color5.chart-pie { -fx-pie-color: #e74c3c; }
+.default-color6.chart-pie { -fx-pie-color: #34495e; }
+
+.chart-bar {
+    -fx-bar-gap: 3px;
+}
+.series0.chart-bar {
+    -fx-bar-fill: #2ecc71; /* Income: green */
+}
+.series1.chart-bar {
+    -fx-bar-fill: #e74c3c; /* Expense: red */
+}
